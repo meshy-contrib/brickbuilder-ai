@@ -1,7 +1,7 @@
 """
 3D Model Generation from Image
 
-This module contains the function for generating 3D models from images using Trellis API.
+This module contains the function for generating 3D models from images using fal.ai.
 """
 
 import os
@@ -33,7 +33,7 @@ async def generate_3d_model_from_image(
     
     Args:
         image_input: Either a URL to an image or base64 encoded image data
-        model: Model to use for 3D generation ("trellis", "trellis-2", or "sam3d")
+        model: Model to use for 3D generation ("trellis", "trellis-2", "sam3d", or "meshy")
         is_base64: Whether the image_input is base64 encoded
         detail_level: Detail level for brick generation (default: 1.6)
         apply_image_editing: Whether to apply nano banana image editing preprocessing
@@ -47,7 +47,7 @@ async def generate_3d_model_from_image(
         - ldr_path: Path to the generated LDR file
         - vox_path: Path to the VOX file
         - xyzrgb_path: Path to the XYZRGB voxel file
-        - model_url: URL to the 3D model from Trellis API
+        - model_url: URL to the GLB from the selected fal.ai model
         - original_resized_url: URL to resized original image (if editing applied, else None)
         - processed_image_url: URL to processed/edited image (if editing applied, else None)
         - problematic_xyzrgb_path: Path to problematic voxels file (if any, else None)

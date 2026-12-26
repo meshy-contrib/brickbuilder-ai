@@ -2,7 +2,7 @@
 fal.ai API Client
 
 This module contains the client for interacting with fal.ai APIs,
-including Flux for text-to-image generation and Trellis for image-to-3D conversion.
+including Flux for text-to-image generation and several image-to-3D models.
 """
 
 import base64
@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 
 
 class FalApiClient:
-    """Client for interacting with fal.ai APIs (Flux for text-to-image and Trellis for image-to-3D)"""
+    """Client for interacting with fal.ai text-to-image and image-to-3D APIs."""
     
     @property
     def client(self):
@@ -139,7 +139,7 @@ class FalApiClient:
         """
 
         # Validate model selection
-        if model not in ["trellis", "trellis-2", "sam3d"]:
+        if model not in ["trellis", "trellis-2", "sam3d", "meshy"]:
             raise ValueError(f"Unsupported model: {model}")
         
         last_logged_status = [None]  # Track to avoid repeated logs
@@ -195,6 +195,10 @@ class FalApiClient:
                     "prompt": None,
                     "export_textured_glb": True,
                 }
+                result_key = "model_glb"
+            elif model == "meshy":
+                endpoint = "fal-ai/meshy/v7.1/image-to-3d"
+                arguments = {"image_url": image_url}
                 result_key = "model_glb"
             
             result = self.client.subscribe(
